@@ -1,40 +1,254 @@
 <!DOCTYPE html>
-<html ln="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Velvet Prints</title>
-        <link rel="stylesheet" href="css/style.css">
-        <script src="js/script.js" defer></script>
-    </head>
-    
-    <body>
-        <header>
-            <nav class="navbar">
-                <a href="#home" class="logo">
-                    VELVET <span>PRINTS</span>
-                </a>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#abour">About</a></li>
-                    <li><a href="#products">Products</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                
-            </nav>
-        </header>
-        <main>
-            <section id="home" class="hero">
-                <div class="hero-content">
-                    <p Welcome to Velvet Prints!></p>
-                    <h1>Make your Ideas Come to Life</h1>
-                    <h2>Make it Personal</h2>
-                    <p>Turn your memories and creativity into beautiful personalized gifts.From custom mugs to stylish T-shirts ,we print your imaginatiom</p>
-                </div>
-            </section>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velvet Prints | Make It Personal</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="mugs.jpeg.jpeg">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body id="top">
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            VELVET <span>PRINTS</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#products">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+
+        <button id="theme-toggle" type="button">Light Mode</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+            <p id="greeting" class="greeting">
+                Welcome to Velvet Prints!
+            </p>
+
+            <h1>Make Your Ideas Come to Life</h1>
+            <h2>Make It Personal</h2>
+
+            <p>
+                Turn your memories and creativity into beautiful
+                personalized gifts. From custom mugs to stylish
+                T-shirts, we print your imagination.
+            </p>
+
+            <a href="#products" class="hero-btn">Explore Products</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="hero-products.jpeg.jpeg"
+                 alt="Personalized gifts by Velvet Prints">
+        </div>
+
+    </section>
 
 
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
 
-        </main>
-    </body>
+        <h1>About Velvet Prints</h1>
+
+        <p>
+            At Velvet Prints, we turn your special moments into
+            beautiful personalized gifts. From custom mugs to
+            stylish T-shirts, every print is made with creativity
+            and love.
+        </p>
+
+        <h2>Why Choose Us?</h2>
+
+        <ul>
+            <li>Creative and unique designs</li>
+            <li>Affordable prices</li>
+            <li>Good quality printing</li>
+            <li>Personalized gifts for everyone</li>
+        </ul>
+
+        <h2>How It Works</h2>
+
+        <ol>
+            <li>Choose your favourite product.</li>
+            <li>Share your design or photo.</li>
+            <li>Place your order and enjoy your gift.</li>
+        </ol>
+
+    </section>
+
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="products-section">
+
+        <h1>Our Products</h1>
+
+        <p class="product-description">
+            Discover our beautiful collection of personalized gifts.
+            Made with creativity and love.
+        </p>
+
+        <div id="product-container" class="product-container">
+            <!-- Product cards generated using JavaScript -->
+        </div>
+
+        <p id="cart-message" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="pricing">
+
+        <h1>Our Pricing</h1>
+
+        <p>Affordable prices for beautiful gifts.</p>
+
+        <table class="pricing-table">
+
+            <caption>Velvet Prints Product Price List</caption>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Custom Mugs</td>
+                    <td>Basic</td>
+                    <td>₹199</td>
+                </tr>
+
+                <tr>
+                    <td>Custom T-Shirts</td>
+                    <td>Standard</td>
+                    <td>₹399</td>
+                </tr>
+
+                <tr>
+                    <td>Photo Gifts</td>
+                    <td>Premium</td>
+                    <td>₹299</td>
+                </tr>
+
+                <tr>
+                    <td>Photo Cushions</td>
+                    <td>Premium</td>
+                    <td>₹399</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- FIND US SECTION -->
+    <section id="find-us" class="find-us">
+
+        <h1>Find Us</h1>
+
+        <p>Visit us at IIIT Nuzvid, Andhra Pradesh.</p>
+
+        <iframe
+            src="https://maps.google.com/maps?q=IIIT%20Nuzvid&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            title="Map showing IIIT Nuzvid"
+            width="100%"
+            height="300"
+            loading="lazy">
+        </iframe>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+
+        <h1>Contact Us</h1>
+
+        <p>Email:
+            <a href="mailto:reshmasigalapalli@gmail.com">
+                reshmasigalapalli@gmail.com
+            </a>
+        </p>
+
+        <p>Phone: +91 6305147080</p>
+
+        <p>Location: IIIT Nuzvid, Andhra Pradesh, India</p>
+
+        <h2>Send Us a Message</h2>
+
+        <form id="contact-form">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label for="message">Your Message</label>
+            <textarea id="message" rows="4"
+                placeholder="Write your message"></textarea>
+
+            <button type="submit">Submit</button>
+
+            <p id="form-message" aria-live="polite"></p>
+
+        </form>
+
+        <h3>Follow Us</h3>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/"
+               class="external-link" target="_blank">Instagram</a>
+
+            <a href="https://www.linkedin.com/"
+               class="external-link" target="_blank">LinkedIn</a>
+
+            <a href="https://github.com/"
+               class="external-link" target="_blank">GitHub</a>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>&copy; <span id="year"></span> Velvet Prints.</p>
+
+    <p>Make It Personal. Made with Creativity and Love.</p>
+
+    <a href="#top">Back to Top ↑</a>
+
+</footer>
+
+
+<!-- BACK TO TOP BUTTON -->
+<button id="back-to-top" type="button">↑</button>
+
+</body>
 </html>
