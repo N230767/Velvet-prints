@@ -136,22 +136,39 @@ productContainer.addEventListener("click", function(event) {
 
 //  DARK AND LIGHT THEME
 
+// const themeButton =
+//     document.getElementById("theme-toggle");
+
+// themeButton.addEventListener("click", function() {
+
+//     document.body.classList.toggle("light");
+
+//     if (document.body.classList.contains("light")) {
+//         themeButton.textContent = "Dark Mode";
+//     } else {
+//         themeButton.textContent = "Light Mode";
+//     }
+
+// });
+
 const themeButton =
     document.getElementById("theme-toggle");
 
-themeButton.addEventListener("click", function() {
+if (themeButton) {
 
-    document.body.classList.toggle("light");
+    themeButton.addEventListener("click", function() {
 
-    if (document.body.classList.contains("light")) {
-        themeButton.textContent = "Dark Mode";
-    } else {
-        themeButton.textContent = "Light Mode";
-    }
+        document.body.classList.toggle("light");
 
-});
+        if (document.body.classList.contains("light")) {
+            themeButton.textContent = "Dark Mode";
+        } else {
+            themeButton.textContent = "Light Mode";
+        }
 
+    });
 
+}
 // 7. CONTACT FORM VALIDATION
 
 const contactForm =
@@ -249,61 +266,162 @@ externalLinks.forEach(function(link) {
 });
 
 
-// 10. WELCOME ALERT
+// 
 
-alert("Welcome to Velvet Prints! Make It Personal.");
+
+// // QUOTE REQUEST USING ALERT, CONFIRM AND PROMPT
+
+// const quoteBtn = document.getElementById("quoteBtn");
+// const quoteMessage = document.getElementById("quoteMessage");
+
+// quoteBtn.addEventListener("click", function() {
+
+//     // CONFIRM
+//     const choice = confirm(
+//         "Do you want to request a quote from Velvet Prints?"
+//     );
+
+//     if (!choice) {
+//         quoteMessage.textContent =
+//             "Quote request cancelled.";
+//         return;
+//     }
+
+//     // PROMPT
+//     const customerName = prompt(
+//         "Please enter your name:"
+//     );
+
+//     // VALIDATION
+//     if (customerName === null) {
+//         quoteMessage.textContent =
+//             "Quote request cancelled.";
+//         return;
+//     }
+
+//     if (customerName.trim() === "") {
+//         alert("Please enter your name.");
+//         return;
+//     }
+
+//     // PERSONALIZED MESSAGE
+//     quoteMessage.textContent =
+//         "Thank you, " + customerName.trim() +
+//         "! Your quote request has been received.";
+
+//     // ALERT
+//     alert(
+//         "Thank you " + customerName.trim() +
+//         "! Your quote request is confirmed."
+//     );
+
+// });
+// const quantity = prompt(
+//     "Enter print quantity for " + selectedProduct.name
+// );
+// const confirmOpen = confirm(
+//     "Do you want to open this external website?"
+// );
+
+// if (!confirmOpen) {
+//     event.preventDefault();
+// }
 
 // music 
 
-const music=document.getElementById("brandMusic");
-const musicbtn=document.getElementById("musicbtn");
-musicbtn.addEventListener("click",function(){
-    if(music.paused){
-        music.play();
-        musicbtn.textContent="Music Off";
+// const music=document.getElementById("brandMusic");
+// const musicbtn=document.getElementById("musicbtn");
+// musicbtn.addEventListener("click",function(){
+//     if(music.paused){
+//         music.play();
+//         musicbtn.textContent="Music Off";
+//     }
+//     else{
+//         music.pause();
+//         musicbtn.textContent="Music on"
+
+//     }
+// });
+// BRAND MUSIC FUNCTIONALITY
+
+const music = document.getElementById("brandMusic");
+const musicbtn = document.getElementById("musicbtn");
+const musicStatus = document.getElementById("music-status");
+
+// Update button according to music status
+
+function updateMusicStatus() {
+
+    if (music.paused) {
+        musicbtn.textContent = "Music On";
+        musicStatus.textContent = "Music is currently off.";
+    } else {
+        musicbtn.textContent = "Music Off";
+        musicStatus.textContent = "Music is currently playing.";
     }
-    else{
-        music.pause();
-        musicbtn.textContent="Music on"
 
-    }
-});
-
-const giftAnimation = document.getElementById("gift-animation");
-
-if (giftAnimation && window.lottie) {
-    lottie.loadAnimation({
-        container: giftAnimation,
-        renderer: "svg",
-        loop: true,
-        autoplay: true,
-        path: "./Videos/gift_box_animation.json"
-    });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+// Play or pause music when button is clicked
 
-    const button = document.getElementById("quoteBtn");
-    const message = document.getElementById("quoteMessage");
+musicbtn.addEventListener("click", function() {
 
-    if (button && message) {
+    if (music.paused) {
 
-        button.addEventListener("click", function () {
-
-            let answer = confirm(
-                "Do you want to proceed with your quote request?"
-            );
-
-            if (answer === true) {
-                message.innerHTML =
-                    "Thank you! Your quote request is confirmed.";
-            } else {
-                message.innerHTML =
-                    "Your quote request was cancelled.";
-            }
-
+        music.play().then(function() {
+            updateMusicStatus();
+        }).catch(function() {
+            musicStatus.textContent =
+                "Unable to play music. Please check your audio file.";
         });
 
+    } else {
+
+        music.pause();
+        updateMusicStatus();
+
     }
+
+});
+
+// Also update when visitor uses the audio player's controls
+
+music.addEventListener("play", updateMusicStatus);
+music.addEventListener("pause", updateMusicStatus);
+
+
+// REQUEST QUOTE FUNCTIONALITY
+
+const quoteBtn = document.getElementById("quoteBtn");
+const quoteMessage = document.getElementById("quoteMessage");
+
+quoteBtn.addEventListener("click", function () {
+
+    const confirmation = confirm(
+        "Do you want to request a quote from Velvet Prints?"
+    );
+
+    if (!confirmation) {
+        quoteMessage.textContent = "Quote request cancelled.";
+        return;
+    }
+
+    const customerName = prompt("Please enter your name:");
+
+    if (customerName === null) {
+        quoteMessage.textContent = "Quote request cancelled.";
+        return;
+    }
+
+    if (customerName.trim() === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    quoteMessage.textContent =
+        "Thank you, " + customerName.trim() +
+        "! Your quote request has been received.";
+
+    alert("Your quote request is confirmed!");
 
 });
