@@ -1,4 +1,4 @@
-// 1. TIME-BASED GREETING
+//  TIME-BASED GREETING
 
 const greeting = document.getElementById("greeting");
 const hour = new Date().getHours();
@@ -12,7 +12,7 @@ if (hour < 12) {
 }
 
 
-// 2. AUTOMATIC FOOTER YEAR
+// AUTOMATIC FOOTER YEAR
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
@@ -72,7 +72,7 @@ const products = [
 ];
 
 
-// 4. GENERATE PRODUCT CARDS USING LOOP
+//  GENERATE PRODUCT CARDS USING LOOP
 
 const productContainer =
     document.getElementById("product-container");
@@ -104,7 +104,7 @@ products.forEach(function(product, index) {
 });
 
 
-// 5. ADD TO CART FUNCTIONALITY
+// ADD TO CART FUNCTIONALITY
 
 let cartCount = 0;
 
@@ -134,7 +134,7 @@ productContainer.addEventListener("click", function(event) {
 });
 
 
-// 6. DARK AND LIGHT THEME
+//  DARK AND LIGHT THEME
 
 const themeButton =
     document.getElementById("theme-toggle");
@@ -203,7 +203,7 @@ contactForm.addEventListener("submit", function(event) {
 });
 
 
-// 8. BACK TO TOP BUTTON
+//  BACK TO TOP BUTTON
 
 const backToTop =
     document.getElementById("back-to-top");
@@ -228,7 +228,7 @@ backToTop.addEventListener("click", function() {
 });
 
 
-// 9. EXTERNAL LINK CONFIRMATION
+//  EXTERNAL LINK CONFIRMATION
 
 const externalLinks =
     document.querySelectorAll(".external-link");
@@ -252,3 +252,58 @@ externalLinks.forEach(function(link) {
 // 10. WELCOME ALERT
 
 alert("Welcome to Velvet Prints! Make It Personal.");
+
+// music 
+
+const music=document.getElementById("brandMusic");
+const musicbtn=document.getElementById("musicbtn");
+musicbtn.addEventListener("click",function(){
+    if(music.paused){
+        music.play();
+        musicbtn.textContent="Music Off";
+    }
+    else{
+        music.pause();
+        musicbtn.textContent="Music on"
+
+    }
+});
+
+const giftAnimation = document.getElementById("gift-animation");
+
+if (giftAnimation && window.lottie) {
+    lottie.loadAnimation({
+        container: giftAnimation,
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+        path: "./Videos/gift_box_animation.json"
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.getElementById("quoteBtn");
+    const message = document.getElementById("quoteMessage");
+
+    if (button && message) {
+
+        button.addEventListener("click", function () {
+
+            let answer = confirm(
+                "Do you want to proceed with your quote request?"
+            );
+
+            if (answer === true) {
+                message.innerHTML =
+                    "Thank you! Your quote request is confirmed.";
+            } else {
+                message.innerHTML =
+                    "Your quote request was cancelled.";
+            }
+
+        });
+
+    }
+
+});

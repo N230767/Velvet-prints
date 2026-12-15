@@ -7,8 +7,21 @@
     <title>Velvet Prints | Make It Personal</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="mugs.jpeg.jpeg">
 
+    <link rel="icon" href="mugs.jpeg.jpeg">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+<script src="script.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleeapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com"crossorigin>
+   <link  href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+     
     <script src="script.js" defer></script>
 </head>
 
@@ -16,10 +29,11 @@
 
 <header>
     <nav class="navbar">
+        <h2 class="logo"><i class="fa-solid fa-print"></i></h2>
         <a href="#home" class="logo">
             VELVET <span>PRINTS</span>
         </a>
-
+      
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -29,8 +43,12 @@
             <li><a href="#products">Cart (<span id="cart-count">0</span>)</a></li>
         </ul>
 
-        <button id="theme-toggle" type="button">Light Mode</button>
+        
     </nav>
+    <button onclick="alert('Welcome to Velvet Prints! Make your moments personal.')">
+    Welcome
+</button>
+<script src="script.js" defer></script>
 </header>
 
 <main>
@@ -180,6 +198,25 @@
         </iframe>
 
     </section>
+    <!--audio video section-->
+    <section id="audio" class="section">
+        <h2>Our brand music</h2>
+        <p> enjoy some music while exploring velvet prints</p>
+        <audio id="brandMusic" controls loop>
+            <source src="./audio/brand-theme.mp3" type="audio/mpeg">
+        </audio>
+        <button id="misicbtn" class="btn">Music on</button>
+    </section>
+
+   <section class="creating-moments">
+    <h2>Our Creating Moments</h2>
+    <p>See how we create beautiful personalized gifts!</p>
+
+    <div id="gift-animation"></div>
+</section>
+
+
+        
 
 
     <!-- CONTACT SECTION -->
@@ -188,6 +225,7 @@
         <h1>Contact Us</h1>
 
         <p>Email:
+            <i class="fa-solid fa-envelope"></i>
             <a href="mailto:reshmasigalapalli@gmail.com">
                 reshmasigalapalli@gmail.com
             </a>
@@ -212,8 +250,15 @@
                 placeholder="Write your message"></textarea>
 
             <button type="submit">Submit</button>
+             <button id="quoteBtn" class="btn" type="button">request a quote
+   
+               </button>
+            <p id="quoteMessage"></p>
 
             <p id="form-message" aria-live="polite"></p>
+            
+
+
 
         </form>
 

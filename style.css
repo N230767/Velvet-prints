@@ -1,4 +1,4 @@
-/* COLOUR VARIABLES */
+
 :root {
     --primary: #17132b;
     --accent: #a56bff;
@@ -7,7 +7,7 @@
     --muted: #cccccc;
 }
 
-/* LIGHT THEME */
+
 body.light {
     --primary: #f5f0ff;
     --accent: #8745d8;
@@ -16,7 +16,7 @@ body.light {
     --muted: #555555;
 }
 
-/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +30,7 @@ html {
 body {
     background: var(--primary);
     color: var(--text);
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
     line-height: 1.6;
 }
 
@@ -373,4 +373,10 @@ footer a {
         padding: 8px 5px;
         font-size: 13px;
     }
+}
+#gift-animation {
+    width: 350px;
+    height: 350px;
+    margin: 20px auto;
+    
 }
